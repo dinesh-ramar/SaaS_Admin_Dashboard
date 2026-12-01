@@ -7,25 +7,36 @@ export const useFetch = (apiFunction) => {
 
     // Use a ref to keep track of the latest apiFunction without triggering useCallback
     const apiRef = useRef(apiFunction);
-    const latestRequest = useRef(0);
+    // Monotonic id so only the latest in-flight request can update state
+    const requestIdRef = useRef(0);
 
     useEffect(() => {
         apiRef.current = apiFunction;
     }, [apiFunction]);
 
     const fetchData = useCallback(async (...args) => {
-        const requestId = ++latestRequest.current;
+        const requestId = ++requestIdRef.current;
         setLoading(true);
         setError(null);
         try {
             const result = await apiRef.current(...args);
-            if (requestId === latestRequest.current) setData(result);
+            // Ignore stale responses when a newer request has started
+            if (requestId !== requestIdRef.current) {
+                return null;
+            }
+            setData(result);
             return result;
         } catch (err) {
-            if (requestId === latestRequest.current) setError(err.message || 'An error occurred');
+            if (requestId !== requestIdRef.current) {
+                return null;
+            }
+            setError(err.message || 'An error occurred');
+            // Graceful handling - already setting error state
             return null;
         } finally {
-            if (requestId === latestRequest.current) setLoading(false);
+            if (requestId === requestIdRef.current) {
+                setLoading(false);
+            }
         }
     }, []);
 
