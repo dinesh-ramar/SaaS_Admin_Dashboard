@@ -1,23 +1,26 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import clsx from 'clsx';
+import { getTableState } from './table.utils';
 
-const Table = ({ columns, data, loading, emptyMessage = "No data found" }) => {
+const Table = ({ columns, data, loading, emptyMessage = "No data found", ariaLabel }) => {
     const renderBody = () => {
-        if (loading) {
+        const tableState = getTableState({ data, loading });
+
+        if (tableState === 'loading') {
             return (
                 <tr>
                     <td colSpan={columns.length} className="px-6 py-10 text-center">
                         <div className="flex justify-center flex-col items-center space-y-2">
-                            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-                            <span className="text-sm text-textMuted">Loading data...</span>
+                            <div aria-hidden="true" className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                            <span role="status" className="text-sm text-textMuted">Loading data...</span>
                         </div>
                     </td>
                 </tr>
             );
         }
 
-        if (!data || data.length === 0) {
+        if (tableState === 'empty') {
             return (
                 <tr>
                     <td colSpan={columns.length} className="px-6 py-10 text-center text-sm text-textMuted">
@@ -42,7 +45,7 @@ const Table = ({ columns, data, loading, emptyMessage = "No data found" }) => {
     };
 
     return (
-        <div className="overflow-x-auto border border-border rounded-lg transition-colors duration-200">
+        <div className="overflow-x-auto border border-border rounded-lg transition-colors duration-200" role="region" aria-label={ariaLabel} tabIndex="0">
             <table className="min-w-full divide-y divide-border bg-card">
                 <thead className="bg-app-bg">
                     <tr>
@@ -79,6 +82,7 @@ Table.propTypes = {
     data: PropTypes.array.isRequired,
     loading: PropTypes.bool,
     emptyMessage: PropTypes.string,
+    ariaLabel: PropTypes.string,
 };
 
 export default Table;

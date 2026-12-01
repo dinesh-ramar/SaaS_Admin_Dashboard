@@ -40,8 +40,8 @@ const Login = () => {
         <div className="min-h-screen flex items-center justify-center bg-app-bg px-4 transition-colors duration-200">
             <div className="max-w-md w-full">
                 <div className="text-center mb-10">
-                    <h1 className="text-3xl font-bold font-heading text-primary mb-2">SaaS Admin</h1>
-                    <p className="text-textMuted">Secure Production-Ready Dashboard</p>
+                    <h1 className="text-3xl font-bold font-heading text-primary mb-2">SaaS Admin Demo</h1>
+                    <p className="text-textMuted">Explore the admin workspace with sample data</p>
                 </div>
 
                 <Card className="shadow-xl">
@@ -83,7 +83,7 @@ const Login = () => {
                             <button
                                 type="button"
                                 className="text-primary hover:underline font-medium focus:outline-none"
-                                onClick={() => alert('Forgot password clicked')}
+                                onClick={() => setError('Password recovery is unavailable in this demo. Use the demo credentials below.')}
                             >
                                 Forgot password?
                             </button>
@@ -100,7 +100,7 @@ const Login = () => {
 
                     <div className="mt-8 pt-6 border-t border-border text-center">
                         <p className="text-sm text-textMuted">
-                            Demo Credentials: <span className="font-mono text-textPrimary">admin / admin</span>
+                            Demo access: <span className="font-mono text-textPrimary">admin / admin</span>
                         </p>
                     </div>
                 </Card>
