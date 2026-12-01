@@ -11,7 +11,7 @@ const Input = ({
     ...props
 }) => {
     return (
-        <div className={clsx("w-full transition-colors duration-200", className)}>
+        <div className="w-full transition-colors duration-200">
             {label && (
                 <label htmlFor={id} className="block mb-1 text-sm font-medium text-textPrimary">
                     {label}
@@ -22,6 +22,7 @@ const Input = ({
                 type={type}
                 className={clsx(
                     "w-full px-3 py-2 border rounded-md shadow-sm placeholder-textMuted bg-card text-textPrimary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all duration-200",
+                    className,
                     error
                         ? "border-error focus:border-error"
                         : "border-border focus:border-primary"

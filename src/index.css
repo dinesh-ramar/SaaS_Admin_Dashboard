@@ -87,10 +87,60 @@
     @apply antialiased transition-colors duration-200;
     background-color: rgb(var(--color-app-bg));
     color: rgb(var(--color-text-primary));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
   }
 
   /* Additional accessibility: ensure focus ring matches primary */
   :focus-visible {
     @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-app-bg;
+  }
+}
+
+@layer components {
+  /* A small, predictable role scale keeps dense operator screens easy to scan. */
+  .type-page-title {
+    @apply font-heading text-2xl font-bold tracking-[-0.02em] leading-tight text-textPrimary;
+  }
+
+  .type-section-title {
+    @apply font-heading text-lg font-semibold tracking-[-0.015em] text-textPrimary;
+  }
+
+  .type-body {
+    @apply text-base leading-6 text-textPrimary;
+  }
+
+  .type-supporting {
+    @apply text-sm leading-5 text-textMuted;
+  }
+
+  .type-label {
+    @apply text-sm font-medium leading-5 text-textPrimary;
+  }
+
+  .type-meta {
+    @apply text-xs font-medium uppercase tracking-[0.06em] leading-4 text-textMuted;
+  }
+
+  .type-data {
+    font-variant-numeric: tabular-nums;
+    @apply font-heading tracking-[-0.02em];
   }
 }

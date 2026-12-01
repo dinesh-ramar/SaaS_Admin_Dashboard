@@ -13,11 +13,13 @@ const Layout = () => {
                 onClose={() => setIsSidebarOpen(false)}
             />
 
-            <div className="flex-1 flex flex-col min-w-0">
+            <div className="flex-1 flex min-h-0 min-w-0 flex-col">
                 <Navbar onMenuClick={() => setIsSidebarOpen(true)} />
 
-                <main className="flex-1 p-4 lg:p-8 overflow-y-auto bg-app-bg dark:bg-slate-900 transition-colors duration-200">
-                    <Outlet />
+                <main className="min-h-0 flex-1 overflow-y-auto bg-app-bg p-4 transition-colors duration-200 dark:bg-slate-900 sm:p-6 lg:p-8">
+                    <div className="mx-auto w-full max-w-screen-2xl">
+                        <Outlet />
+                    </div>
                 </main>
             </div>
         </div>

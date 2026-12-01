@@ -54,7 +54,7 @@ const Table = ({ columns, data, loading, emptyMessage = "No data found", ariaLab
                                 key={column.accessor || column.header || idx}
                                 scope="col"
                                 className={clsx(
-                                    "px-6 py-3 text-left text-xs font-medium text-textMuted uppercase tracking-wider",
+                                    "type-meta px-6 py-3 text-left",
                                     column.className
                                 )}
                             >
