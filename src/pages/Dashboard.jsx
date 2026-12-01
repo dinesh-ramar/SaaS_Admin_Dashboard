@@ -24,19 +24,19 @@ import {
 
 const KPICard = ({ label, value, change, trend, icon: Icon }) => (
     <Card className="flex flex-col">
-        <div className="flex items-center justify-between mb-4">
-            <div className="p-2 bg-primary/10 rounded-lg text-primary">
-                <Icon size={20} />
+        <div className="mb-5 flex items-center justify-between">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+                <Icon size={19} strokeWidth={2.25} />
             </div>
-            <div className={`flex items-center text-sm font-medium ${trend === 'up' ? 'text-success' : 'text-error'
+            <div className={`flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${trend === 'up' ? 'bg-success/10 text-success' : 'bg-error/10 text-error'
                 }`}>
-                {trend === 'up' ? <TrendingUp size={16} className="mr-1" /> : <TrendingDown size={16} className="mr-1" />}
+                {trend === 'up' ? <TrendingUp size={14} className="mr-1" /> : <TrendingDown size={14} className="mr-1" />}
                 {change}
             </div>
         </div>
         <div>
             <p className="text-sm font-medium text-textMuted">{label}</p>
-            <div className="type-data mt-1 text-2xl font-bold text-textPrimary" role="text">{value}</div>
+            <div className="type-data mt-1.5 text-2xl font-bold text-textPrimary" role="text">{value}</div>
         </div>
     </Card>
 );
@@ -88,7 +88,7 @@ const Dashboard = () => {
             {/* Charts Section */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
                 <Card title="Revenue Growth (sample)">
-                    <div className="h-[300px] w-full">
+                    <div className="h-[260px] w-full sm:h-[300px]">
                         <ResponsiveContainer width="100%" height="100%" debounce={50}>
                             <AreaChart data={chartData}>
                                 <defs>
@@ -131,7 +131,7 @@ const Dashboard = () => {
                 </Card>
 
                 <Card title="User Acquisitions (sample)">
-                    <div className="h-[300px] w-full">
+                    <div className="h-[260px] w-full sm:h-[300px]">
                         <ResponsiveContainer width="100%" height="100%" debounce={50}>
                             <BarChart data={chartData}>
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgb(var(--color-border))" />

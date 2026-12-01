@@ -55,6 +55,8 @@
   /* #475569 */
   --color-border: 203 213 225;
   /* #CBD5E1 */
+  --shadow-low: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-focus: 0 12px 24px -12px rgb(15 23 42 / 0.18);
 }
 
 /* Explicitly target both :root with .dark and any element with .dark */
@@ -80,6 +82,8 @@
   /* #94A6B8 (slate-400) */
   --color-border: 51 65 85;
   /* #334155 (slate-700) */
+  --shadow-low: 0 1px 2px 0 rgb(0 0 0 / 0.24);
+  --shadow-focus: 0 12px 24px -12px rgb(0 0 0 / 0.5);
 }
 
 @layer base {
@@ -93,6 +97,12 @@
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     text-rendering: optimizeLegibility;
   }
+
+  ::selection { background: rgb(var(--color-primary) / 0.2); color: rgb(var(--color-text-primary)); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--color-app-bg)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--color-border)); border: 3px solid rgb(var(--color-app-bg)); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--color-text-muted) / 0.65); }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -143,4 +153,6 @@
     font-variant-numeric: tabular-nums;
     @apply font-heading tracking-[-0.02em];
   }
+
+  .control-height { min-height: 2.75rem; }
 }

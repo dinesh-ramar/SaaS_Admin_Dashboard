@@ -45,7 +45,7 @@ const Table = ({ columns, data, loading, emptyMessage = "No data found", ariaLab
     };
 
     return (
-        <div className="overflow-x-auto border border-border rounded-lg transition-colors duration-200" role="region" aria-label={ariaLabel} tabIndex="0">
+        <div className="overflow-x-auto rounded-lg border border-border transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary" role="region" aria-label={ariaLabel} tabIndex="0">
             <table className="min-w-full divide-y divide-border bg-card">
                 <thead className="bg-app-bg">
                     <tr>
@@ -54,7 +54,7 @@ const Table = ({ columns, data, loading, emptyMessage = "No data found", ariaLab
                                 key={column.accessor || column.header || idx}
                                 scope="col"
                                 className={clsx(
-                                    "type-meta px-6 py-3 text-left",
+                                    "type-meta bg-app-bg px-6 py-3.5 text-left",
                                     column.className
                                 )}
                             >

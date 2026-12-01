@@ -192,7 +192,7 @@ const Orders = () => {
         <div className="space-y-6 lg:space-y-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                <h1 className="type-page-title">Transactions & Orders</h1>
+                    <h1 className="type-page-title">Transactions & Orders</h1>
                     <p className="type-supporting mt-1">Search and inspect sample orders without losing your place.</p>
                 </div>
                 <div className="text-sm text-textMuted" aria-live="polite" aria-atomic="true">{filteredOrders.length} matching orders</div>
@@ -204,7 +204,7 @@ const Orders = () => {
 
             <Card className="p-4 sm:p-6">
                 <div className="grid grid-cols-1 gap-4 md:items-end md:grid-cols-[minmax(0,1fr)_180px_180px]">
-                    <div className="relative">
+                    <div className="relative min-w-0">
                         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-textMuted" aria-hidden="true" />
                         <Input
                             value={query}

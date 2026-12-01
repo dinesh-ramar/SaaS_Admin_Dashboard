@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, ShoppingCart, LogOut, X } from 'lucide-react';
+import { LayoutDashboard, Users, ShoppingCart, LogOut, X, Command } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import clsx from 'clsx';
 
@@ -42,8 +42,11 @@ const Sidebar = ({ isOpen, onClose }) => {
             >
                 <div className="flex flex-col h-full">
                     {/* Header */}
-                    <div className="flex items-center justify-between h-16 px-6 border-b border-border">
-                        <span className="text-xl font-bold font-heading text-primary">SaaS Admin</span>
+                    <div className="flex h-[4.5rem] items-center justify-between border-b border-border px-5">
+                        <div className="flex items-center gap-2.5">
+                            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-white shadow-[var(--shadow-low)]"><Command size={17} strokeWidth={2.5} /></span>
+                            <span className="font-heading text-lg font-bold tracking-[-0.02em] text-textPrimary">SaaS Admin</span>
+                        </div>
                         <button
                             onClick={onClose}
                             className="p-1 rounded-md lg:hidden hover:bg-primary/10 text-textMuted"
@@ -54,32 +57,32 @@ const Sidebar = ({ isOpen, onClose }) => {
                     </div>
 
                     {/* Navigation */}
-                    <nav className="flex-1 px-4 py-4 space-y-1">
+                    <nav className="flex-1 space-y-1 px-3 py-5">
                         {navItems.map((item) => (
                             <NavLink
                                 key={item.path}
                                 to={item.path}
                                 onClick={() => onClose()} // Close on mobile nav
                                 className={({ isActive }) => clsx(
-                                    "flex items-center px-4 py-2 text-sm font-medium rounded-md transition-colors",
+                                    "flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors",
                                     isActive
                                         ? "bg-primary/10 text-primary"
                                         : "text-textMuted hover:bg-primary/10 hover:text-textPrimary"
                                 )}
                             >
-                                <item.icon className="w-5 h-5 mr-3" />
+                                <item.icon className="h-[1.1rem] w-[1.1rem]" />
                                 {item.label}
                             </NavLink>
                         ))}
                     </nav>
 
                     {/* Footer / Logout */}
-                    <div className="p-4 border-t border-border">
+                    <div className="border-t border-border p-3">
                         <button
                             onClick={handleLogout}
-                            className="flex items-center w-full px-4 py-2 text-sm font-medium text-error rounded-md hover:bg-error/10 transition-colors"
+                            className="flex w-full items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium text-error transition-colors hover:bg-error/10"
                         >
-                            <LogOut className="w-5 h-5 mr-3" />
+                            <LogOut className="h-[1.1rem] w-[1.1rem]" />
                             Logout
                         </button>
                     </div>
