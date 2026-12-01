@@ -1,17 +1,16 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import { expect, test } from 'vitest';
 import { getTableState } from './table.utils.js';
 
 test('reports loading before inspecting table data', () => {
-    assert.equal(getTableState({ loading: true, data: [] }), 'loading');
-    assert.equal(getTableState({ loading: true, data: [{ id: 1 }] }), 'loading');
+    expect(getTableState({ loading: true, data: [] })).toBe('loading');
+    expect(getTableState({ loading: true, data: [{ id: 1 }] })).toBe('loading');
 });
 
 test('reports empty when data is missing or has no rows', () => {
-    assert.equal(getTableState({ loading: false, data: [] }), 'empty');
-    assert.equal(getTableState({ loading: false }), 'empty');
+    expect(getTableState({ loading: false, data: [] })).toBe('empty');
+    expect(getTableState({ loading: false })).toBe('empty');
 });
 
 test('reports data when at least one row is available', () => {
-    assert.equal(getTableState({ loading: false, data: [{ id: 1 }] }), 'data');
+    expect(getTableState({ loading: false, data: [{ id: 1 }] })).toBe('data');
 });

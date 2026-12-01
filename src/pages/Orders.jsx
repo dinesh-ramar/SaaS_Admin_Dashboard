@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, PackageOpen, Search, X } from 'lucide-react';
 import { orderService } from '../services/api';
 import { useFetch } from '../hooks/useFetch';
@@ -8,6 +9,7 @@ import Card from '../components/common/Card';
 import Input from '../components/common/Input';
 import Badge from '../components/common/Badge';
 import { filterAndSortOrders, paginateOrders } from './orders.utils';
+import { ORDER_STATUS_LABELS, ORDER_STATUS_VARIANTS } from '../types/order';
 
 const formatCurrency = (value) => `$${value.toLocaleString('en-US', {
     minimumFractionDigits: 2,
@@ -55,7 +57,20 @@ AmountCell.propTypes = {
     className: PropTypes.string,
 };
 
-const StatusCell = () => <Badge variant="neutral">Illustrative</Badge>;
+const StatusCell = (row) => (
+    <Badge variant={ORDER_STATUS_VARIANTS[row.status] || 'neutral'}>
+        {ORDER_STATUS_LABELS[row.status] || 'Illustrative'}
+    </Badge>
+);
+
+const ActionCell = (row) => (
+    <Link
+        to={`/orders/${row.id}`}
+        className="text-sm font-medium text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-card"
+    >
+        {row.status === 'pending' ? 'Open' : 'View'}
+    </Link>
+);
 
 const OrderDetail = ({ order, onClose }) => {
     const headingRef = useRef(null);
@@ -84,7 +99,9 @@ const OrderDetail = ({ order, onClose }) => {
                 </h2>
                 <p className="mt-1 text-sm text-textMuted">Illustrative data from the demo catalog</p>
             </div>
-            <Badge variant="neutral">Illustrative status</Badge>
+            <Badge variant={ORDER_STATUS_VARIANTS[order.status] || 'neutral'}>
+                {ORDER_STATUS_LABELS[order.status] || 'Illustrative'}
+            </Badge>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -123,6 +140,7 @@ OrderDetail.propTypes = {
         id: PropTypes.number.isRequired,
         total: PropTypes.number.isRequired,
         discountedTotal: PropTypes.number.isRequired,
+        status: PropTypes.string,
         products: PropTypes.arrayOf(PropTypes.shape({
             id: PropTypes.number.isRequired,
             title: PropTypes.string.isRequired,
@@ -167,6 +185,7 @@ const Orders = () => {
         { header: 'Total Amount', cell: (row) => <AmountCell value={row.total} /> },
         { header: 'Total after discount', cell: (row) => <AmountCell value={row.discountedTotal} className="text-success" /> },
         { header: 'Status', cell: StatusCell },
+        { header: 'Action', cell: ActionCell },
     ];
 
     return (
@@ -180,7 +199,7 @@ const Orders = () => {
             </div>
 
             <div role="note" className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-textPrimary">
-                These orders come from a sample catalog. Amounts and statuses are illustrative and are not live transactions.
+                These orders come from a sample catalog. Amounts are illustrative; statuses are demo workflow data and are not live transactions.
             </div>
 
             <Card className="p-4 sm:p-6">

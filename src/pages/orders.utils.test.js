@@ -1,5 +1,4 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import { expect, test } from 'vitest';
 import { filterAndSortOrders, paginateOrders } from './orders.utils.js';
 
 const orders = [
@@ -9,27 +8,27 @@ const orders = [
 ];
 
 test('filters orders by ID and product title', () => {
-    assert.deepEqual(filterAndSortOrders(orders, { query: 'desk lamp' }).map((order) => order.id), [2]);
-    assert.deepEqual(filterAndSortOrders(orders, { query: 'ORD-3' }).map((order) => order.id), [3]);
+    expect(filterAndSortOrders(orders, { query: 'desk lamp' }).map((order) => order.id)).toEqual([2]);
+    expect(filterAndSortOrders(orders, { query: 'ORD-3' }).map((order) => order.id)).toEqual([3]);
 });
 
 test('filters orders by inclusive value range boundaries', () => {
-    assert.deepEqual(filterAndSortOrders(orders, { valueRange: 'under-1000' }).map((order) => order.id), [1]);
-    assert.deepEqual(filterAndSortOrders(orders, { valueRange: '1000-10000' }).map((order) => order.id), [2]);
-    assert.deepEqual(filterAndSortOrders(orders, { valueRange: 'over-10000' }).map((order) => order.id), [3]);
+    expect(filterAndSortOrders(orders, { valueRange: 'under-1000' }).map((order) => order.id)).toEqual([1]);
+    expect(filterAndSortOrders(orders, { valueRange: '1000-10000' }).map((order) => order.id)).toEqual([2]);
+    expect(filterAndSortOrders(orders, { valueRange: 'over-10000' }).map((order) => order.id)).toEqual([3]);
 });
 
 test('sorts orders by ID and total without mutating input', () => {
     const original = [...orders];
-    assert.deepEqual(filterAndSortOrders(orders, { sortBy: 'id-asc' }).map((order) => order.id), [1, 2, 3]);
-    assert.deepEqual(filterAndSortOrders(orders, { sortBy: 'total-desc' }).map((order) => order.id), [3, 2, 1]);
-    assert.deepEqual(orders, original);
+    expect(filterAndSortOrders(orders, { sortBy: 'id-asc' }).map((order) => order.id)).toEqual([1, 2, 3]);
+    expect(filterAndSortOrders(orders, { sortBy: 'total-desc' }).map((order) => order.id)).toEqual([3, 2, 1]);
+    expect(orders).toEqual(original);
 });
 
 test('paginates orders and reports visible bounds', () => {
     const result = paginateOrders(Array.from({ length: 21 }, (_, index) => ({ id: index + 1 })), 1, 10);
-    assert.equal(result.totalPages, 3);
-    assert.equal(result.firstVisibleOrder, 11);
-    assert.equal(result.lastVisibleOrder, 20);
-    assert.equal(result.visibleOrders.length, 10);
+    expect(result.totalPages).toBe(3);
+    expect(result.firstVisibleOrder).toBe(11);
+    expect(result.lastVisibleOrder).toBe(20);
+    expect(result.visibleOrders).toHaveLength(10);
 });
