@@ -17,7 +17,7 @@ const Layout = () => {
                 <Navbar onMenuClick={() => setIsSidebarOpen(true)} />
 
                 <main className="min-h-0 flex-1 overflow-y-auto bg-app-bg p-4 transition-colors duration-200 dark:bg-slate-900 sm:p-6 lg:p-8">
-                    <div className="mx-auto w-full max-w-screen-2xl">
+                    <div className="mx-auto w-full max-w-[1440px]">
                         <Outlet />
                     </div>
                 </main>

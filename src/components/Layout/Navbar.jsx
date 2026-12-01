@@ -8,12 +8,12 @@ const Navbar = ({ onMenuClick }) => {
     const { user } = useAuth();
 
     return (
-        <header className="sticky top-0 z-10 w-full bg-card border-b border-border transition-colors duration-200">
-            <div className="flex items-center justify-between h-16 px-4 lg:px-6">
+        <header className="sticky top-0 z-10 w-full border-b border-border bg-card/95 backdrop-blur-sm transition-colors duration-200">
+            <div className="flex h-[4.5rem] items-center justify-between px-4 lg:px-8">
                 {/* Mobile Menu Button */}
                 <button
                     onClick={onMenuClick}
-                    className="p-2 -ml-2 text-textMuted lg:hidden hover:bg-primary/10 rounded-md transition-colors"
+                    className="-ml-2 rounded-md p-2 text-textMuted transition-colors hover:bg-primary/10 lg:hidden"
                     aria-label="Open menu"
                 >
                     <Menu className="w-6 h-6" />
@@ -34,13 +34,13 @@ const Navbar = ({ onMenuClick }) => {
                         <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" aria-hidden="true"></span>
                     </button>
 
-                    <div className="flex items-center pl-4 ml-4 border-l border-border">
+                    <div className="ml-2 flex items-center border-l border-border pl-4 sm:ml-4">
                         <div className="flex items-center space-x-3">
                             <div className="text-right hidden sm:block">
                                 <p className="text-sm font-medium text-textPrimary">{user?.name}</p>
                                 <p className="text-xs text-textMuted capitalize">{user?.role}</p>
                             </div>
-                            <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary ring-4 ring-primary/5">
                                 <User className="w-5 h-5" />
                             </div>
                         </div>

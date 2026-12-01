@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import Card from '../components/common/Card';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
+import { Command } from 'lucide-react';
 
 const Login = () => {
     const [username, setUsername] = useState('admin');
@@ -37,14 +38,15 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-app-bg px-4 transition-colors duration-200">
+        <div className="flex min-h-screen items-center justify-center bg-app-bg px-4 py-10 transition-colors duration-200">
             <div className="max-w-md w-full">
-                <div className="text-center mb-10">
-                    <h1 className="text-3xl font-bold font-heading text-primary mb-2">SaaS Admin Demo</h1>
+                <div className="mb-8 text-center">
+                    <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-white shadow-[var(--shadow-low)]" aria-hidden="true"><Command size={21} strokeWidth={2.5} /></div>
+                    <h1 className="mb-2 font-heading text-3xl font-bold tracking-[-0.03em] text-textPrimary">SaaS Admin Demo</h1>
                     <p className="text-textMuted">Explore the admin workspace with sample data</p>
                 </div>
 
-                <Card className="shadow-xl">
+                <Card className="shadow-[var(--shadow-focus)]">
                     <h2 className="text-xl font-semibold font-heading text-textPrimary mb-6">Login to your account</h2>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
