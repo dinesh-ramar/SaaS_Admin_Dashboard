@@ -9,6 +9,24 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
+it.each(["O'Connor", 'O’Connor', 'தினேஷ்'])('recovers from invalid input and searches for %s', async name => {
+    vi.stubGlobal('fetch', vi.fn(async url => {
+        const query = new URL(url).searchParams.get('q');
+        const firstName = query || 'Previous';
+        const users = [{ id: 1, firstName, lastName: 'User', role: 'user' }];
+        return { ok: true, json: async () => ({ users, total: 1 }) };
+    }));
+    render(<Users />);
+    await screen.findByText('Previous User');
+    const search = screen.getByRole('textbox', { name: 'Search users' });
+    fireEvent.change(search, { target: { value: '<' } });
+    expect(screen.getByRole('alert').id).toBe(search.getAttribute('aria-describedby'));
+    expect(screen.queryByText('Previous User')).toBeNull();
+    fireEvent.change(search, { target: { value: name } });
+    await screen.findByText(name + ' User');
+    expect(screen.queryByRole('alert')).toBeNull();
+});
+
 it('shows distinct search results on page two and a zero range for an empty search', async () => {
     const matches = Array.from({ length: 15 }, (_, i) => ({
         id: i + 1, firstName: 'Sam', lastName: String(i + 1), role: 'user'

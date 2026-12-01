@@ -36,6 +36,7 @@ const Users = () => {
     const [query, setQuery] = useState('');
     const [currentPage, setCurrentPage] = useState(0);
     const limit = 10;
+    const validSearch = validateSearchTerm(searchTerm);
 
     const { data, loading, error, fetchData } = useFetch(
         query ? () => userService.search(query, limit, currentPage * limit) : () => userService.getAll(limit, currentPage * limit)
@@ -46,13 +47,13 @@ const Users = () => {
     }, [fetchData, currentPage, query]);
 
     useEffect(() => {
-        if (query === searchTerm || !validateSearchTerm(searchTerm)) return;
+        if (query === searchTerm || !validSearch) return;
         const timer = setTimeout(() => {
             setCurrentPage(0);
             setQuery(searchTerm);
         }, 500);
         return () => clearTimeout(timer);
-    }, [searchTerm, query]);
+    }, [searchTerm, query, validSearch]);
 
     const columns = [
         {
@@ -83,12 +84,20 @@ const Users = () => {
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
                         placeholder="Search users..."
+                        aria-label="Search users"
+                        aria-invalid={!validSearch}
+                        aria-describedby={validSearch ? undefined : 'user-search-error'}
                         className="pl-10"
                     />
+                    {!validSearch && (
+                        <p id="user-search-error" role="alert" className="mt-1 text-sm text-error">
+                            Use letters, numbers, spaces, apostrophes, hyphens, periods, commas, or underscores.
+                        </p>
+                    )}
                 </div>
             </div>
 
-            {error ? (
+            {validSearch && (error ? (
                 <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-error p-4 rounded-lg">
                     {error}
                 </div>
@@ -125,7 +134,7 @@ const Users = () => {
                         </div>
                     </div>
                 </Card>
-            )}
+            ))}
         </div>
     );
 };
