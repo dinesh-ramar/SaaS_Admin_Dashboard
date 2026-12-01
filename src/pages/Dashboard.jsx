@@ -67,9 +67,11 @@ const Dashboard = () => {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-bold font-heading text-textPrimary">Dashboard Overview</h1>
-                <div className="text-sm text-textMuted">
-                    Last updated: {new Date().toLocaleDateString()}
-                </div>
+                <div className="text-sm text-textMuted">Sample data · no live refresh</div>
+            </div>
+
+            <div className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-textPrimary">
+                These metrics are illustrative sample data for exploring the dashboard. They are not connected to a live account.
             </div>
 
             {/* KPI Section */}
@@ -85,7 +87,7 @@ const Dashboard = () => {
 
             {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card title="Revenue Growth">
+                <Card title="Revenue Growth (sample)">
                     <div className="h-[300px] w-full">
                         <ResponsiveContainer width="100%" height="100%" debounce={50}>
                             <AreaChart data={chartData}>
@@ -128,7 +130,7 @@ const Dashboard = () => {
                     </div>
                 </Card>
 
-                <Card title="User Acquisitions">
+                <Card title="User Acquisitions (sample)">
                     <div className="h-[300px] w-full">
                         <ResponsiveContainer width="100%" height="100%" debounce={50}>
                             <BarChart data={chartData}>

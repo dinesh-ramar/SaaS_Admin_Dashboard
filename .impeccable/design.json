@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00+05:30",
+  "title": "Design System: SaaS Admin Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Deep Teal", "canonical": "#0F766E", "tonalRamp": ["#083B38", "#075E58", "#0A736C", "#0F766E", "#2B8C84", "#5FAEA7", "#9CD0CB", "#E6F4F2"] },
+      "app-bg": { "role": "neutral", "displayName": "Cloud Slate", "canonical": "#F8FAFC", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#F8FAFC"] },
+      "card": { "role": "neutral", "displayName": "White Surface", "canonical": "#FFFFFF", "tonalRamp": ["#111827", "#1F2937", "#374151", "#4B5563", "#6B7280", "#9CA3AF", "#D1D5DB", "#FFFFFF"] },
+      "text-primary": { "role": "neutral", "displayName": "Ink Slate", "canonical": "#0F172A", "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#E2E8F0"] },
+      "text-muted": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#475569", "tonalRamp": ["#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#F1F5F9"] },
+      "border": { "role": "neutral", "displayName": "Border Slate", "canonical": "#CBD5E1", "tonalRamp": ["#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F8FAFC"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Plus Jakarta Sans Display", "purpose": "Brand and primary login emphasis." },
+      "headline": { "displayName": "Plus Jakarta Sans Headline", "purpose": "Page titles and major workspace headings." },
+      "body": { "displayName": "Inter Body", "purpose": "Tables, labels, forms, and operational reading." }
+    },
+    "shadows": [
+      { "name": "ambient-low", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Default separation for cards, buttons, and inputs." },
+      { "name": "focus-surface", "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)", "purpose": "Dominant login surface elevation." }
+    ],
+    "motion": [
+      { "name": "theme-transition", "value": "200ms", "purpose": "Theme and surface color transitions." },
+      { "name": "standard-ease", "value": "ease-in-out", "purpose": "Sidebar, overlay, and interaction state transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Main action with teal emphasis.", "html": "<button class=\"ds-btn-primary\">Continue</button>", "css": ".ds-btn-primary { background: #0F766E; color: #FFFFFF; padding: 8px 16px; border: 0; border-radius: 6px; font: 500 14px/20px Inter, sans-serif; transition: background 200ms ease-in-out, opacity 200ms ease-in-out; } .ds-btn-primary:hover { background: #0D655F; } .ds-btn-primary:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }" },
+    { "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary", "description": "Bordered action for a secondary path.", "html": "<button class=\"ds-btn-secondary\">Cancel</button>", "css": ".ds-btn-secondary { background: #FFFFFF; color: #0F172A; padding: 8px 16px; border: 1px solid #CBD5E1; border-radius: 6px; font: 500 14px/20px Inter, sans-serif; transition: background 200ms ease-in-out; } .ds-btn-secondary:hover { background: #F8FAFC; } .ds-btn-secondary:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }" },
+    { "name": "Input", "kind": "input", "refersTo": "input", "description": "Compact field with clear focus and error treatment.", "html": "<input class=\"ds-input\" placeholder=\"Search users...\" aria-label=\"Search users\" />", "css": ".ds-input { width: 100%; background: #FFFFFF; color: #0F172A; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 6px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); font: 400 16px/24px Inter, sans-serif; transition: border-color 200ms ease-in-out, box-shadow 200ms ease-in-out; } .ds-input::placeholder { color: #475569; } .ds-input:focus-visible { border-color: #0F766E; outline: 2px solid rgb(15 118 110 / 0.2); outline-offset: 1px; }" },
+    { "name": "Card", "kind": "card", "refersTo": "card", "description": "Primary content container with quiet layered depth.", "html": "<section class=\"ds-card\"><h2>Revenue Growth</h2><p>Operational metrics</p></section>", "css": ".ds-card { background: #FFFFFF; color: #0F172A; padding: 24px; border: 1px solid #CBD5E1; border-radius: 8px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-card h2 { margin: 0 0 8px; font: 600 18px/28px 'Plus Jakarta Sans', sans-serif; } .ds-card p { margin: 0; color: #475569; font: 400 16px/24px Inter, sans-serif; }" },
+    { "name": "Navigation Item", "kind": "nav", "refersTo": "navigation", "description": "Sidebar item with a restrained active signal.", "html": "<a class=\"ds-nav-item ds-nav-item-active\" href=\"#dashboard\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z\"/></svg><span>Dashboard</span></a>", "css": ".ds-nav-item { display: flex; align-items: center; gap: 12px; padding: 8px 16px; color: #475569; border-radius: 6px; text-decoration: none; font: 500 14px/20px Inter, sans-serif; transition: background 200ms ease-in-out, color 200ms ease-in-out; } .ds-nav-item svg { width: 20px; height: 20px; fill: currentColor; } .ds-nav-item:hover { background: rgb(15 118 110 / 0.1); color: #0F172A; } .ds-nav-item-active { background: rgb(15 118 110 / 0.1); color: #0F766E; } .ds-nav-item:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }" },
+    { "name": "Status Badge", "kind": "chip", "refersTo": "badge", "description": "Pill-shaped semantic status indicator.", "html": "<span class=\"ds-badge ds-badge-success\">Delivered</span>", "css": ".ds-badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; border: 1px solid #CBD5E1; font: 500 12px/16px Inter, sans-serif; } .ds-badge-success { background: rgb(22 101 52 / 0.1); color: #166534; border-color: rgb(22 101 52 / 0.2); }" }
+  ],
+  "narrative": {
+    "northStar": "Calm Operations Desk",
+    "overview": "The dashboard is a clear, calm, dependable workspace for SaaS operators. Deep teal carries action, attention, and positive momentum, while cool slate neutrals create a quiet canvas for metrics, tables, and routine administration. The system favors familiar controls and strong information hierarchy over ornament.\n\nThe visual language stays practical and composed: compact data presentation, gently rounded surfaces, local contrast, and restrained transitions. Light and dark themes share the same semantic structure, shifting the tonal ramp while preserving the teal signal. Depth comes from borders and surface changes first, with small shadows providing separation where needed.",
+    "keyCharacteristics": ["Calm operational clarity", "Deep teal action signal with cool slate neutrals", "Compact, responsive admin density", "Light and dark themes with shared semantic roles", "Familiar controls with visible focus and state feedback"],
+    "rules": [
+      { "name": "The Teal Signal Rule", "body": "Use teal to identify action, focus, and active context; do not use it as indiscriminate decoration.", "section": "colors" },
+      { "name": "The Semantic Status Rule", "body": "Reserve green, amber, and red for meaningful status or feedback so their meaning stays dependable.", "section": "colors" },
+      { "name": "The Two-Font Rule", "body": "Use Plus Jakarta Sans for hierarchy and Inter for operational reading; do not introduce another family without an explicit system change.", "section": "typography" },
+      { "name": "The Layered Surface Rule", "body": "Establish depth with tonal surfaces and borders first; use stronger lift only for a screen’s primary focal surface.", "section": "elevation" }
+    ],
+    "dos": ["Do keep teal meaningful for action, focus, active navigation, and chart emphasis.", "Do preserve the semantic light/dark token structure when adding surfaces.", "Do use Plus Jakarta Sans for headings and Inter for operational text.", "Do keep cards, inputs, and buttons within the established radius and spacing language.", "Do provide visible focus, loading, error, and disabled states for interactive controls.", "Do keep data-dense layouts readable and responsive at narrow widths."],
+    "donts": ["Don't introduce decorative colors that compete with semantic status colors.", "Don't replace the calm slate canvas with gradients, heavy textures, or ornamental backgrounds.", "Don't use large shadows as the default treatment for every surface.", "Don't introduce a third typeface or a new corner language casually.", "Don't hide table content or interaction states on mobile."]
+  }
+}
