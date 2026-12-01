@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { userService } from '../services/api';
 import { useFetch } from '../hooks/useFetch';
@@ -6,7 +6,6 @@ import Table from '../components/common/Table';
 import Card from '../components/common/Card';
 import Input from '../components/common/Input';
 import Badge from '../components/common/Badge';
-import { debounce } from '../utils/debounce';
 import { validateSearchTerm } from '../utils/validation';
 
 // Extracted cell renderers to resolve ESLint warnings and improve performance
@@ -33,34 +32,28 @@ const CompanyCell = (row) => (
 );
 
 const Users = () => {
-    const [inputValue, setInputValue] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
+    const [query, setQuery] = useState('');
     const [currentPage, setCurrentPage] = useState(0);
     const limit = 10;
-
-    const applySearch = useMemo(
-        () =>
-            debounce((term) => {
-                if (!validateSearchTerm(term)) return;
-                setSearchTerm(term);
-                setCurrentPage(0);
-            }, 500),
-        []
-    );
+    const validSearch = validateSearchTerm(searchTerm);
 
     const { data, loading, error, fetchData } = useFetch(
-        searchTerm ? () => userService.search(searchTerm, limit, currentPage * limit) : () => userService.getAll(limit, currentPage * limit)
+        query ? () => userService.search(query, limit, currentPage * limit) : () => userService.getAll(limit, currentPage * limit)
     );
 
     useEffect(() => {
         fetchData();
-    }, [fetchData, currentPage, searchTerm]);
+    }, [fetchData, currentPage, query]);
 
-    const onSearchChange = (e) => {
-        const value = e.target.value;
-        setInputValue(value);
-        applySearch(value);
-    };
+    useEffect(() => {
+        if (query === searchTerm || !validSearch) return;
+        const timer = setTimeout(() => {
+            setCurrentPage(0);
+            setQuery(searchTerm);
+        }, 500);
+        return () => clearTimeout(timer);
+    }, [searchTerm, query, validSearch]);
 
     const columns = [
         {
@@ -88,15 +81,23 @@ const Users = () => {
                 <div className="relative w-full sm:w-64">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted w-4 h-4" />
                     <Input
-                        value={inputValue}
-                        onChange={onSearchChange}
+                        value={searchTerm}
+                        onChange={e => setSearchTerm(e.target.value)}
                         placeholder="Search users..."
+                        aria-label="Search users"
+                        aria-invalid={!validSearch}
+                        aria-describedby={validSearch ? undefined : 'user-search-error'}
                         className="pl-10"
                     />
+                    {!validSearch && (
+                        <p id="user-search-error" role="alert" className="mt-1 text-sm text-error">
+                            Use letters, numbers, spaces, apostrophes, hyphens, periods, commas, or underscores.
+                        </p>
+                    )}
                 </div>
             </div>
 
-            {error ? (
+            {validSearch && (error ? (
                 <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-error p-4 rounded-lg">
                     {error}
                 </div>
@@ -133,7 +134,7 @@ const Users = () => {
                         </div>
                     </div>
                 </Card>
-            )}
+            ))}
         </div>
     );
 };
