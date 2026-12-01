@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T00:00:00+05:30",
+  "generatedAt": "2026-12-01T17:27:12+05:30",
   "title": "Design System: SaaS Admin Dashboard",
   "extensions": {
     "colorMeta": {
@@ -14,7 +14,9 @@
     "typographyMeta": {
       "display": { "displayName": "Plus Jakarta Sans Display", "purpose": "Brand and primary login emphasis." },
       "headline": { "displayName": "Plus Jakarta Sans Headline", "purpose": "Page titles and major workspace headings." },
-      "body": { "displayName": "Inter Body", "purpose": "Tables, labels, forms, and operational reading." }
+      "body": { "displayName": "Inter Body", "purpose": "Tables, labels, forms, and operational reading." },
+      "label": { "displayName": "Inter Label", "purpose": "Compact metadata, table headers, and status-oriented supporting labels." },
+      "data": { "displayName": "Plus Jakarta Sans Data", "purpose": "Numeric KPI values and other high-scan operational measurements." }
     },
     "shadows": [
       { "name": "ambient-low", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Default separation for cards, buttons, and inputs." },

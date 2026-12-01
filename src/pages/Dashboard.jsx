@@ -36,7 +36,7 @@ const KPICard = ({ label, value, change, trend, icon: Icon }) => (
         </div>
         <div>
             <p className="text-sm font-medium text-textMuted">{label}</p>
-            <div className="text-2xl font-bold font-heading text-textPrimary mt-1" role="text">{value}</div>
+            <div className="type-data mt-1 text-2xl font-bold text-textPrimary" role="text">{value}</div>
         </div>
     </Card>
 );
@@ -64,10 +64,10 @@ const Dashboard = () => {
     }), []);
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 lg:space-y-8">
             <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold font-heading text-textPrimary">Dashboard Overview</h1>
-                <div className="text-sm text-textMuted">Sample data · no live refresh</div>
+                <h1 className="type-page-title">Dashboard Overview</h1>
+                <div className="type-supporting">Sample data · no live refresh</div>
             </div>
 
             <div className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-textPrimary">
@@ -86,7 +86,7 @@ const Dashboard = () => {
             </div>
 
             {/* Charts Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
                 <Card title="Revenue Growth (sample)">
                     <div className="h-[300px] w-full">
                         <ResponsiveContainer width="100%" height="100%" debounce={50}>
