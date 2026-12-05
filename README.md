@@ -1,5 +1,24 @@
 # SaaS Admin Dashboard
 
+## Live Demo
+
+[Open the SaaS Admin Dashboard](https://saa-s-admin-dashboard-seven.vercel.app/)
+
+**Demo login:** `admin` / `admin`
+
+### Try the order workflow
+
+1. Sign in and open **Orders**.
+2. Open a **Pending** order and click **Mark as shipped**.
+3. Refresh the page to check that the order still shows **Shipped**.
+
+This is a frontend demo with sample data and mock authentication. Order status changes are saved in your browser, not on a server.
+
+### What to look at in the code
+
+- [TypeScript order workflow](src/pages/OrderDetail.tsx)
+- [User search tests](src/pages/Users.test.jsx) covering pagination and empty results
+
 A modern, high-performance SaaS Admin Dashboard built with React, Vite, and Tailwind CSS. This project features a comprehensive suite of UI components, optimized assets, and best-in-class accessibility.
 
 ## 🚀 Key Features
